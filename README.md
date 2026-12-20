@@ -26,7 +26,7 @@ API: http://localhost:5000/api
 Health: http://localhost:5000/api/health
 
 ## Demo access
-The seed script creates an admin account using `ADMIN_EMAIL` and `ADMIN_PASSWORD` from the server environment. It also creates sample customer credentials printed to the terminal. Change all demo credentials before deploying.
+The seed script creates an admin account using `ADMIN_EMAIL` and `ADMIN_PASSWORD` from the server environment. Customers can register through the website; the seed script does not create a customer account. Change all demo credentials before deploying.
 
 ## Environment
 See `server/.env.example`. Never commit real secrets. Configure a strong JWT secret and a production MongoDB URI before deployment.
