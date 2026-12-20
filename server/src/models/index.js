@@ -27,7 +27,12 @@ const movieSchema = new Schema({
   rating: { type: Number, min: 0, max: 10, default: 0 },
   active: { type: Boolean, default: true }
 }, { timestamps: true });
-movieSchema.index({ title: 'text', synopsis: 'text', genres: 'text' });
+// Use a separate field for MongoDB's text-index language override. The movie's
+// own "language" field stores values such as "Hindi" and is not an index language.
+movieSchema.index(
+  { title: 'text', synopsis: 'text', genres: 'text' },
+  { language_override: 'textIndexLanguage' }
+);
 
 const theatreSchema = new Schema({
   name: { type: String, required: true },
