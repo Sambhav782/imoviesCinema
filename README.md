@@ -67,7 +67,7 @@ Copy the example environment file:
 
 **Windows Command Prompt**
 ```cmd
-copy server\\.env.example server\\.env
+copy server\.env.example server\.env
 ```
 
 **PowerShell / macOS / Linux**
