@@ -33,5 +33,5 @@ See `server/.env.example`. Never commit real secrets. Configure a strong JWT sec
 
 ## Important implementation notes
 - The payment provider is deliberately a **mock payment adapter**. It does not charge real cards. Replace it with a PCI-compliant provider integration before accepting payments.
-- Seat holds expire automatically. The booking endpoint rechecks availability inside a MongoDB transaction where the deployment supports replica sets.
+- Seat holds are time-limited and stale holds are cleared when the seat map is refreshed. For production-grade concurrency, move hold/booking finalization into a MongoDB transaction and add a scheduled expiry worker.
 - For production, use HTTPS, a managed MongoDB replica set, a shared Socket.IO adapter (such as Redis) across multiple API instances, and a real email/SMS provider.
