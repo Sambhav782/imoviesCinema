@@ -1,6 +1,12 @@
 # iMovies Cinema
 
-A full-stack MERN cinema ticket-booking application created by me as college project. Customers can discover movies, choose showtimes, select seats and manage bookings. Administrators can manage the movie catalogue and schedule shows.
+A full-stack MERN cinema ticket-booking application created by **Sambhav Shahi** as a college project. Customers can discover movies, choose showtimes, select seats and manage bookings. Administrators can manage the movie catalogue and schedule shows.
+
+## Live demo
+
+**Try iMovies Cinema:** [https://imoviescinema.onrender.com/](https://imoviescinema.onrender.com/)
+
+> The demo is hosted on Render. The first request may take a little longer if the service has been idle.
 
 > **Project status:** This is a learning/demo project. It includes simulated payments and a basic seat-hold workflow; it is not ready to process real payments or operate a production cinema without further security and concurrency work.
 
@@ -152,6 +158,11 @@ imoviesCinema/
 - **Seed data is destructive.** The seed script clears the Movie, Theatre, Show and Seat collections. Use a separate disposable development database for seeding.
 - **Production configuration is incomplete.** Use HTTPS, a strong secret manager, a MongoDB replica set, appropriate CORS origins, monitoring and backups. If the API is scaled to multiple instances, configure a shared Socket.IO adapter such as Redis.
 - **Operational features are demo-level.** Add automated tests for authentication, authorization, seat conflicts, booking cancellation and admin operations before deployment.
+
+## Author
+
+**Sambhav Shahi**  
+GitHub: [@Sambhav782](https://github.com/Sambhav782)
 
 ## Contributing
 
