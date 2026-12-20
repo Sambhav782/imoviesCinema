@@ -117,19 +117,9 @@ const seatSchema = new Schema(
   },
   { timestamps: true },
 );
-seatSchema.index({ show: 1, code: 1 }, { unique: true });
 
-// Expire held-seat documents after their hold deadline; booked seats are excluded by the partial filter.
-seatSchema.index(
-  { holdExpiresAt: 1 },
-  {
-    expireAfterSeconds: 0,
-    partialFilterExpression: {
-      status: "held",
-      holdExpiresAt: { $type: "date" },
-    },
-  },
-);
+// Do not use a TTL index here: MongoDB would delete expired seat documents instead of freeing them.
+// Expired holds are reclaimed by the hold endpoint or reset when the seat map is loaded.
 
 const bookingSchema = new Schema(
   {
