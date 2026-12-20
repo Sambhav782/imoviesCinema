@@ -1,1 +1,16 @@
-import axios from 'axios';export const api=axios.create({baseURL:import.meta.env.VITE_API_URL||'http://localhost:5000/api'});api.interceptors.request.use(c=>{const t=localStorage.getItem('imovies_token');if(t)c.headers.Authorization=`Bearer ${t}`;return c;});
+import axios from 'axios';
+
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+});
+
+// Attach the saved JWT to API requests when the visitor is signed in.
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('imovies_token');
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+});
