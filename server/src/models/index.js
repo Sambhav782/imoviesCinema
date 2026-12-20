@@ -40,6 +40,8 @@ const movieSchema = new Schema(
   },
   { timestamps: true },
 );
+
+// Search movie text fields while keeping the movie's language value separate from index settings.
 movieSchema.index(
   { title: "text", synopsis: "text", genres: "text" },
   { language_override: "textIndexLanguage" },
@@ -116,6 +118,8 @@ const seatSchema = new Schema(
   { timestamps: true },
 );
 seatSchema.index({ show: 1, code: 1 }, { unique: true });
+
+// Expire held-seat documents after their hold deadline; booked seats are excluded by the partial filter.
 seatSchema.index(
   { holdExpiresAt: 1 },
   {
