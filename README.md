@@ -1,6 +1,6 @@
 # iMovies Cinema
 
-A full-stack MERN cinema ticket-booking application created by **Sambhav Shahi** as a college project. Customers can discover movies, choose showtimes, select seats and manage bookings. Administrators can manage the movie catalogue and schedule shows.
+A full-stack MERN cinema ticket-booking application created by me ,**Sambhav Shahi**, as a college project. Customers can discover movies, choose showtimes, select seats and manage bookings. Administrators can manage the movie catalogue and schedule shows.
 
 ## Live demo
 
