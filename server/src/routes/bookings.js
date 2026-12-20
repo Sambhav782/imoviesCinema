@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import { randomBytes } from 'node:crypto';
-import mongoose from 'mongoose';
 import { Booking, Notification, Payment, Seat, Show } from '../models/index.js';
 import { protect } from '../middleware/auth.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
